@@ -1,0 +1,73 @@
+{
+  "name": "Account",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "checking",
+        "savings",
+        "credit_card",
+        "brokerage",
+        "retirement",
+        "loan"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red",
+        "purple",
+        "purple",
+        "gray"
+      ]
+    },
+    "balance": {
+      "type": "number"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "apr": {
+      "type": "number"
+    },
+    "min_payment": {
+      "type": "number"
+    },
+    "original_balance": {
+      "type": "number"
+    },
+    "contributed_amount": {
+      "type": "number"
+    },
+    "plaid_account_id": {
+      "type": "string"
+    },
+    "plaid_item_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

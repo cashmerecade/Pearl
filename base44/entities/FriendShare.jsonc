@@ -1,0 +1,51 @@
+{
+  "name": "FriendShare",
+  "type": "object",
+  "properties": {
+    "viewer_email": {
+      "type": "string"
+    },
+    "owner_email": {
+      "type": "string"
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "budget_percent": {
+      "type": "number"
+    },
+    "emergency_percent": {
+      "type": "number"
+    },
+    "debt_percent": {
+      "type": "number"
+    },
+    "investments_percent": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "viewer_email"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.viewer_email": "{{user.email}}"
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

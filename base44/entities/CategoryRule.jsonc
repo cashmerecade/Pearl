@@ -1,0 +1,33 @@
+{
+  "name": "CategoryRule",
+  "type": "object",
+  "properties": {
+    "pattern": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "hits": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "pattern",
+    "category"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

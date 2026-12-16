@@ -1,0 +1,36 @@
+{
+  "name": "Snapshot",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "net_worth": {
+      "type": "number"
+    },
+    "savings": {
+      "type": "number"
+    },
+    "investments": {
+      "type": "number"
+    },
+    "debt": {
+      "type": "number"
+    }
+  },
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

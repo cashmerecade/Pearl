@@ -1,0 +1,83 @@
+{
+  "name": "Subscription",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "merchant_key": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "previous_amount": {
+      "type": "number"
+    },
+    "increase": {
+      "type": "number"
+    },
+    "cadence": {
+      "type": "string",
+      "enum": [
+        "weekly",
+        "monthly",
+        "yearly"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green"
+      ]
+    },
+    "last_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "next_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "charges": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "ignored",
+        "ended"
+      ],
+      "enumColors": [
+        "green",
+        "gray",
+        "red"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "name",
+    "merchant_key"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

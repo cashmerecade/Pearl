@@ -1,0 +1,56 @@
+{
+  "name": "Friendship",
+  "type": "object",
+  "properties": {
+    "friend_email": {
+      "type": "string"
+    },
+    "friend_name": {
+      "type": "string"
+    },
+    "inviter_email": {
+      "type": "string"
+    },
+    "inviter_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ]
+    },
+    "share_progress": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "friend_email"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.friend_email": "{{user.email}}"
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

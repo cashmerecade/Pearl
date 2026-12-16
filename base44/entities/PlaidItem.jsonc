@@ -1,0 +1,53 @@
+{
+  "name": "PlaidItem",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "item_id": {
+      "type": "string"
+    },
+    "access_token": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "cursor": {
+      "type": "string"
+    },
+    "last_synced": {
+      "type": "string"
+    },
+    "account_count": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "user_id",
+    "access_token"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "service"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "service"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "service"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "service"
+      }
+    }
+  }
+}
